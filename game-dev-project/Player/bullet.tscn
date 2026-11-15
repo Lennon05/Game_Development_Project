@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cakiysftj47cd"]
+
+[ext_resource type="Texture2D" uid="uid://7fkdktq8i432" path="res://Assets/pistol_bullet.png" id="1_kxw81"]
+[ext_resource type="Script" uid="uid://4hhr608vexty" path="res://Player/bullet.gd" id="1_tqmay"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2oso"]
+size = Vector2(4, 2)
+
+[node name="Bullet" type="Area2D" unique_id=32294862]
+script = ExtResource("1_tqmay")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1649510644]
+position = Vector2(-9.536743e-07, -4.7683716e-07)
+scale = Vector2(0.12500006, 0.11111116)
+texture = ExtResource("1_kxw81")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=754274547]
+shape = SubResource("RectangleShape2D_g2oso")

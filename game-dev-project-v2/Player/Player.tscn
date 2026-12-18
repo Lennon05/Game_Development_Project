@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dgmxynfy2syys"]
+
+[ext_resource type="Script" uid="uid://du1dsoagt5uav" path="res://Player/player.gd" id="1_q3lat"]
+[ext_resource type="Texture2D" uid="uid://c2yfb6p8yj58t" path="res://Assets/Player.png" id="2_ddoul"]
+[ext_resource type="Script" uid="uid://bpqfvaopn3nak" path="res://Player/aiming.gd" id="3_ddoul"]
+[ext_resource type="Texture2D" uid="uid://2vkwiuut34a8" path="res://Assets/kenney_desert-shooter-pack_1.0/PNG/Weapons/Tiles/tile_0011.png" id="4_8g4oa"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2oso"]
+radius = 6.0
+height = 34.0
+
+[node name="Node2D" type="CharacterBody2D" unique_id=775299388]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_q3lat")
+
+[node name="Player body" type="Sprite2D" parent="." unique_id=1051711788]
+position = Vector2(1, -0.99999994)
+scale = Vector2(0.5369318, 0.5369318)
+texture = ExtResource("2_ddoul")
+
+[node name="Player hit box" type="CollisionShape2D" parent="." unique_id=436594838]
+shape = SubResource("CapsuleShape2D_g2oso")
+
+[node name="Aim anchor" type="Node2D" parent="." unique_id=601165425]
+rotation = 0.00088938995
+scale = Vector2(0.08, 0.06837607)
+script = ExtResource("3_ddoul")
+
+[node name="Pistol" type="Sprite2D" parent="Aim anchor" unique_id=912831434]
+position = Vector2(287.48877, -14.924162)
+scale = Vector2(13.494028, 13.494028)
+texture = ExtResource("4_8g4oa")
+
+[node name="Barrel exit" type="Marker2D" parent="Aim anchor/Pistol" unique_id=286918126]
+position = Vector2(5.7000456, -0.00592947)

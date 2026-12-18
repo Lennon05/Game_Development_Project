@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c6p0kimp8ta2b"]
+
+[ext_resource type="Script" uid="uid://csv384e25yr4x" path="res://Enemies/zombie.gd" id="1_3p8yn"]
+[ext_resource type="Texture2D" uid="uid://c84lrfqxevj6a" path="res://Assets/Zombie.png" id="2_3p8yn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2oso"]
+radius = 7.0
+height = 42.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fk8ht"]
+radius = 9.0
+height = 42.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g2oso"]
+radius = 3422.899
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1970783708]
+script = ExtResource("1_3p8yn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=920430065]
+position = Vector2(1, 0)
+scale = Vector2(0.61126894, 0.6460273)
+texture = ExtResource("2_3p8yn")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=2044361442]
+shape = SubResource("CapsuleShape2D_g2oso")
+
+[node name="Hurt Area" type="Area2D" parent="." unique_id=1852317939]
+collision_layer = 2
+collision_mask = 2
+
+[node name="HurtBox" type="CollisionShape2D" parent="Hurt Area" unique_id=609109292]
+shape = SubResource("CapsuleShape2D_fk8ht")
+
+[node name="Detect Area" type="Area2D" parent="." unique_id=1405443315]
+collision_layer = 2
+collision_mask = 2
+
+[node name="Detect Radius" type="CollisionShape2D" parent="Detect Area" unique_id=176747832]
+visible = false
+shape = SubResource("CircleShape2D_g2oso")
+
+[connection signal="body_entered" from="Hurt Area" to="." method="_on_hurt_area_body_entered"]
+[connection signal="body_entered" from="Detect Area" to="." method="_on_detect_area_body_entered"]
+[connection signal="body_exited" from="Detect Area" to="." method="_on_detect_area_body_exited"]

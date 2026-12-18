@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bjbcfdkkgyaeq"]
+
+[ext_resource type="Script" uid="uid://b2sue5w4edpo1" path="res://Enemies/zombie_spawner.gd" id="1_blt2k"]
+[ext_resource type="Texture2D" uid="uid://dxrxei4ocu6r1" path="res://Assets/pistol.png" id="2_bl2wv"]
+
+[node name="Node2D" type="Node2D" unique_id=909519747]
+script = ExtResource("1_blt2k")
+
+[node name="Timer" type="Timer" parent="." unique_id=1587721769]
+wait_time = 2.5
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1128045500]
+position = Vector2(1.6940659e-21, 17)
+scale = Vector2(0.048333336, 0.45085472)
+texture = ExtResource("2_bl2wv")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
